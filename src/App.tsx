@@ -152,6 +152,10 @@ function App() {
     deadline === null || deadline === undefined || run?.completed
       ? 0
       : Math.max(0, Math.ceil((deadline - now) / 1000))
+  const timerProgress =
+    deadline === null || deadline === undefined || roundComplete
+      ? 0
+      : Math.max(0, Math.min(100, ((deadline - now) / (ROUND_SECONDS * 1000)) * 100))
   const nextReset = new Date(now)
   nextReset.setHours(24, 0, 0, 0)
   const resetSeconds = Math.max(0, Math.floor((nextReset.getTime() - now) / 1000))
@@ -676,7 +680,7 @@ function App() {
     <div className="min-h-[100dvh] bg-tactical-950 bg-cross-grid text-tactical-300">
       <header
         className={`border-b border-white/10 bg-tactical-900/90 ${
-          screen === 'game' && run && !run.completed ? 'hidden sm:block' : ''
+          screen === 'game' && run && !run.completed ? 'hidden' : ''
         }`}
       >
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-2.5 sm:px-8 sm:py-4">
@@ -715,7 +719,9 @@ function App() {
       <main
         className={`mx-auto max-w-6xl px-5 sm:px-8 ${
           screen === 'game'
-            ? 'pb-6 pt-3 sm:pb-12 sm:pt-10'
+            ? run && !run.completed
+              ? 'pb-6 pt-0 sm:flex sm:min-h-[100dvh] sm:flex-col sm:justify-center sm:pb-10 sm:pt-10'
+              : 'pb-6 pt-0 sm:pb-12 sm:pt-8'
             : 'pb-12 pt-7 sm:pt-10'
         }`}
       >
@@ -920,7 +926,7 @@ function App() {
         ) : (
           <>
           {run && !run.completed && (
-            <div className="sticky top-0 z-30 -mx-5 -mt-3 mb-3 flex items-center justify-between gap-2 border-y border-white/10 bg-tactical-900/95 px-3 py-2 backdrop-blur sm:hidden">
+            <div className="sticky top-0 z-30 -mx-5 mb-0 flex items-center justify-between gap-2 border-y border-white/10 bg-tactical-900/95 px-5 py-3 backdrop-blur sm:static sm:mx-auto sm:mb-2 sm:max-w-xl sm:border-x sm:px-4">
               <button
                 className="shrink-0 font-display text-xs font-bold uppercase tracking-wide text-tactical-300"
                 onClick={returnHome}
@@ -953,45 +959,6 @@ function App() {
               </span>
             </div>
           )}
-
-          <div className="mb-3 hidden flex-wrap items-end justify-between gap-4 sm:mb-8 sm:flex">
-          <div>
-            <div className="mb-2 flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.24em] text-tactical-400">
-              <span className="h-px w-8 bg-tactical-accent" />
-              Tactical trivia // Daily challenge
-            </div>
-            <h1 className="font-display text-4xl font-bold uppercase leading-none tracking-[0.04em] text-white sm:text-5xl">
-              R6 <span className="text-tactical-accent">Krillion</span>
-            </h1>
-            <p className="mt-3 max-w-xl text-sm leading-6 text-tactical-400">
-              Five rounds. Twenty-five seconds each. Recall the answer, lock your
-              rank, and climb the ladder.
-            </p>
-          </div>
-          <div className="hidden items-center gap-3 sm:flex">
-            <div className="border-l border-tactical-accent/60 pl-3">
-              <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-tactical-400">
-                Challenge
-              </p>
-              <p className="mt-1 font-display text-lg font-bold uppercase text-white">
-                #{todayIndex + 1}
-              </p>
-            </div>
-            <div className="border-l border-white/15 pl-3">
-              <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-tactical-400">
-                Date
-              </p>
-              <p className="mt-1 font-display text-lg font-bold uppercase text-white">
-                {getDayLabel(todayIndex)}
-              </p>
-            </div>
-            <span
-              className="ml-1 border border-tactical-accent/50 bg-tactical-accent/10 px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.16em] text-tactical-accent"
-            >
-              Ranked
-            </span>
-          </div>
-        </div>
 
         {!run ? (
           <div className="panel-surface flex min-h-80 items-center justify-center font-mono text-sm text-tactical-400">
@@ -1119,70 +1086,46 @@ function App() {
             </div>
           </section>
         ) : (
-          <section className="grid gap-3 lg:grid-cols-[minmax(0,1fr)_290px] sm:gap-5">
-            <div className="panel-surface relative flex min-h-0 flex-col overflow-hidden sm:min-h-[450px]">
-              <div className="hidden items-center justify-between border-b border-white/10 px-5 py-4 sm:flex sm:px-7">
-                <div>
-                  <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-tactical-400">
-                    {puzzle.title}
-                  </p>
-                  <p className="mt-1 font-display text-sm font-semibold uppercase tracking-wider text-white">
-                    Round {currentRoundIndex + 1} <span className="text-tactical-500">/ 05</span>
-                  </p>
-                </div>
-                <div
-                  className={`timer-display flex min-w-[92px] items-center justify-center gap-2 border px-3 py-2 font-mono text-xl font-semibold tabular-nums ${
-                    roundComplete
-                      ? 'border-tactical-accent/40 bg-tactical-accent/10 text-tactical-accent'
-                      : secondsLeft <= 8
-                        ? 'border-rank-champion/50 bg-rank-champion/10 text-rank-champion'
-                        : 'border-white/10 bg-black/20 text-white'
+          <section className="mx-auto w-full max-w-xl">
+            <div className="gameplay-surface relative overflow-hidden">
+              <div
+                aria-label={`${Math.ceil(timerProgress)} percent of round time remaining`}
+                className="relative -mx-5 h-1.5 overflow-hidden bg-white/10 sm:mx-0"
+                role="progressbar"
+                aria-valuemin={0}
+                aria-valuemax={100}
+                aria-valuenow={Math.ceil(timerProgress)}
+              >
+                <span
+                  className={`absolute inset-y-0 left-0 transition-[width,background-color] duration-200 ease-linear ${
+                    secondsLeft <= 5 && !roundComplete
+                      ? 'bg-red-500'
+                      : 'bg-tactical-accent'
                   }`}
-                  aria-label={
-                    roundComplete ? 'Round complete' : `${secondsLeft} seconds remaining`
-                  }
-                  role={roundComplete ? 'status' : 'timer'}
-                >
-                  {roundComplete ? (
-                    <span className="text-xs uppercase tracking-wider">Round complete</span>
-                  ) : (
-                    <>
-                      <span className="text-[10px] text-current/70">TIME</span>
-                      00:{String(secondsLeft).padStart(2, '0')}
-                    </>
-                  )}
-                </div>
+                  style={{ width: `${timerProgress}%` }}
+                />
               </div>
 
-              <div className="px-4 pt-3 sm:px-7 sm:pt-6">
-                <div className="flex gap-2" aria-label={`Round ${currentRoundIndex + 1} of 5`}>
-                  {puzzle.rounds.map((_, index) => (
-                    <span
-                      className={`h-1 flex-1 ${
-                        index < currentRoundIndex ||
-                        (index === currentRoundIndex && roundComplete)
-                          ? 'bg-tactical-accent'
-                          : index === currentRoundIndex
-                            ? 'bg-white'
-                            : 'bg-white/10'
-                      }`}
-                      key={index}
-                    />
-                  ))}
-                </div>
+              <div className="flex gap-2 pt-4" aria-label={`Round ${currentRoundIndex + 1} of 5`}>
+                {puzzle.rounds.map((_, index) => (
+                  <span
+                    className={`h-1 flex-1 ${
+                      index < currentRoundIndex ||
+                      (index === currentRoundIndex && roundComplete)
+                        ? 'bg-tactical-accent'
+                        : index === currentRoundIndex
+                          ? 'bg-white'
+                          : 'bg-white/10'
+                    }`}
+                    key={index}
+                  />
+                ))}
               </div>
 
-              <div className="flex flex-1 flex-col justify-start px-4 py-3 sm:justify-center sm:px-12 sm:py-10">
-                <p className="mb-1 font-mono text-[10px] uppercase tracking-[0.24em] text-tactical-accent sm:mb-3">
-                  Identify the answer
-                </p>
-                <h2 className="max-w-2xl font-display text-xl font-semibold leading-tight text-white sm:text-[2.5rem]">
+              <div className="flex flex-col justify-start py-6 sm:justify-center sm:px-8 sm:py-8">
+                <h2 className="text-center font-display text-2xl font-bold leading-snug text-white sm:text-3xl">
                   {currentRound?.prompt}
                 </h2>
-                <p className="mt-3 hidden max-w-lg text-sm leading-6 text-tactical-400 sm:block sm:mt-4">
-                  Type your answer from memory. Wrong guesses can be retried until
-                  the clock runs out.
-                </p>
 
                 {roundComplete && roundResult ? (
                   <div className="mt-4 max-w-xl sm:mt-8">
@@ -1407,21 +1350,19 @@ function App() {
                     )}
                   </div>
                 ) : (
-                  <form className="mt-3 max-w-xl sm:mt-8" onSubmit={handleGuessSubmit}>
-                    <label className="mb-1 block font-mono text-[10px] uppercase tracking-[0.18em] text-tactical-400 sm:mb-2" htmlFor="answer">
-                      Your answer
-                    </label>
-                    <div
-                      className={`flex border bg-tactical-950/70 transition ${
-                        invalidGuess
-                          ? 'animate-shake animate-flash border-rank-champion'
-                          : 'border-white/15 focus-within:border-tactical-accent/70'
-                      }`}
-                    >
+                  <form className="mt-6 w-full sm:mt-8" onSubmit={handleGuessSubmit}>
+                    <div className="flex flex-col gap-3 sm:flex-row">
                       <input
+                        aria-describedby="answer-feedback"
+                        aria-invalid={invalidGuess}
+                        aria-label="Answer"
                         autoComplete="off"
                         autoCapitalize="off"
-                        className="min-w-0 flex-1 bg-transparent px-3 py-2.5 font-display text-base text-white outline-none placeholder:text-tactical-600 sm:px-4 sm:py-4 sm:text-lg"
+                        className={`h-14 w-full border bg-tactical-950/70 px-4 font-display text-base text-white outline-none transition placeholder:text-tactical-600 focus:border-tactical-accent focus:ring-1 focus:ring-tactical-accent/40 sm:min-w-0 sm:flex-1 ${
+                          invalidGuess
+                            ? 'animate-shake animate-flash border-rank-champion'
+                            : 'border-white/15'
+                        }`}
                         id="answer"
                         onChange={(event) => setGuess(event.target.value)}
                         placeholder="Enter your answer…"
@@ -1429,7 +1370,7 @@ function App() {
                         value={guess}
                       />
                       <button
-                        className="m-1 bg-tactical-accent px-5 font-display text-sm font-bold uppercase tracking-[0.12em] text-tactical-950 transition hover:bg-white disabled:cursor-not-allowed disabled:opacity-40"
+                        className="angled-button h-[3.25rem] w-full bg-tactical-accent py-3.5 font-display text-sm font-bold uppercase tracking-[0.12em] text-tactical-950 transition hover:bg-white disabled:cursor-not-allowed disabled:opacity-40 sm:w-auto sm:shrink-0 sm:px-8"
                         disabled={secondsLeft <= 0}
                         type="submit"
                       >
@@ -1437,6 +1378,7 @@ function App() {
                       </button>
                     </div>
                     <p
+                      id="answer-feedback"
                       aria-live="polite"
                       className={`mt-2 min-h-5 font-mono text-xs ${
                         invalidGuess ? 'text-rank-champion' : 'text-transparent'
@@ -1447,65 +1389,7 @@ function App() {
                   </form>
                 )}
               </div>
-
-              <div className="flex items-center justify-between border-t border-white/[0.07] px-5 py-3 font-mono text-[10px] uppercase tracking-[0.15em] text-tactical-500 sm:px-7">
-                <span>Answers only · No hints</span>
-                <span>Round value · Rank-based MMR</span>
-              </div>
             </div>
-
-            <aside className="panel-surface flex flex-col p-5 sm:p-6">
-              <div className="mb-5 flex items-center justify-between border-b border-white/10 pb-4">
-                <div>
-                  <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-tactical-400">
-                    Field intel
-                  </p>
-                  <h3 className="mt-1 font-display text-lg font-bold uppercase tracking-wider text-white">
-                    Rank ladder
-                  </h3>
-                </div>
-                <span className="font-mono text-[10px] text-tactical-500">PER ROUND</span>
-              </div>
-              <div className="space-y-2">
-                {(
-                  [
-                    ['Champion', '+1,000'],
-                    ['Diamond', '+750'],
-                    ['Platinum', '+500'],
-                    ['Gold', '+350'],
-                    ['Silver', '+200'],
-                    ['Bronze', '+100'],
-                  ] as const
-                ).map(([tier, points]) => (
-                  <div
-                    className="flex items-center justify-between border border-white/[0.06] bg-black/15 px-3 py-2.5"
-                    key={tier}
-                  >
-                    <span
-                      className={`font-display text-sm font-bold uppercase tracking-wider ${rankBadgeClasses[tier].split(' ').at(-1)}`}
-                    >
-                      {tier}
-                    </span>
-                    <span className="font-mono text-xs tabular-nums text-tactical-300">
-                      {points} MMR
-                    </span>
-                  </div>
-                ))}
-              </div>
-              <div className="mt-auto border-t border-white/10 pt-5">
-                <div className="flex items-end justify-between">
-                  <span className="font-mono text-[10px] uppercase tracking-[0.17em] text-tactical-400">
-                    Current score
-                  </span>
-                  <span className="font-mono text-xl font-semibold tabular-nums text-white">
-                    {scoreToDisplay.toLocaleString()}
-                  </span>
-                </div>
-                <p className="mt-2 font-mono text-[10px] leading-5 text-tactical-500">
-                  No speed bonus. Every second is yours to use.
-                </p>
-              </div>
-            </aside>
           </section>
         )}
 

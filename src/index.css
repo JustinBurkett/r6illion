@@ -41,6 +41,10 @@ button {
   box-shadow: 0 16px 55px rgba(0, 0, 0, 0.2);
 }
 
+.gameplay-surface {
+  position: relative;
+}
+
 .bg-tactical-scanlines {
   background-image:
     repeating-linear-gradient(
@@ -58,6 +62,16 @@ button {
 
 .timer-display {
   font-variant-numeric: tabular-nums;
+}
+
+@media (min-width: 640px) {
+  .gameplay-surface {
+    border: 1px solid rgba(184, 197, 209, 0.13);
+    background:
+      linear-gradient(132deg, rgba(255, 255, 255, 0.025), transparent 42%),
+      rgba(18, 24, 32, 0.94);
+    box-shadow: 0 16px 55px rgba(0, 0, 0, 0.2);
+  }
 }
 
 .rank-sweep-track {
