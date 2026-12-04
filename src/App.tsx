@@ -744,6 +744,9 @@ function App() {
                 <h1 className="font-display text-5xl font-bold uppercase leading-[0.9] tracking-[0.04em] text-white sm:text-7xl">
                   R6 <span className="text-tactical-accent">Krillion</span>
                 </h1>
+                <p className="mt-3 inline-flex border border-white/10 bg-black/20 px-2 py-1 font-mono text-[9px] uppercase tracking-[0.18em] text-tactical-400">
+                  Made by Squak
+                </p>
                 <p className="mt-6 max-w-2xl text-sm leading-6 text-tactical-300 sm:text-base">
                   5 rounds. 25 seconds per round. Guess the rarest valid Siege
                   answer to hit Champion. Unlike Gmedure, who has never hit Champion.
