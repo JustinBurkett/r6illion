@@ -64,6 +64,16 @@ button {
   font-variant-numeric: tabular-nums;
 }
 
+.timer-urgent-pulse {
+  animation: timer-urgent-pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes timer-urgent-pulse {
+  50% {
+    opacity: 0.72;
+  }
+}
+
 @media (min-width: 640px) {
   .gameplay-surface {
     border: 1px solid rgba(184, 197, 209, 0.13);
@@ -211,6 +221,10 @@ button {
   .rank-sweep-landed,
   .animate-fade-in {
     animation-duration: 1ms;
+  }
+
+  .timer-urgent-pulse {
+    animation: none;
   }
 }
 

@@ -940,23 +940,6 @@ function App() {
               <span className="min-w-0 truncate font-mono text-[10px] tabular-nums text-tactical-accent">
                 {scoreToDisplay.toLocaleString()} MMR
               </span>
-              <span
-                aria-label={
-                  roundComplete ? 'Round complete' : `${secondsLeft} seconds remaining`
-                }
-                className={`timer-display shrink-0 border px-2 py-1 font-mono text-xs font-bold tabular-nums ${
-                  roundComplete
-                    ? 'border-tactical-accent/40 bg-tactical-accent/10 text-tactical-accent'
-                    : secondsLeft <= 8
-                      ? 'border-rank-champion/50 bg-rank-champion/10 text-rank-champion'
-                      : 'border-white/10 bg-black/20 text-white'
-                }`}
-                role={roundComplete ? 'status' : 'timer'}
-              >
-                {roundComplete
-                  ? 'LOCKED'
-                  : `00:${String(secondsLeft).padStart(2, '0')}`}
-              </span>
             </div>
           )}
 
@@ -1088,24 +1071,6 @@ function App() {
         ) : (
           <section className="mx-auto w-full max-w-xl">
             <div className="gameplay-surface relative overflow-hidden">
-              <div
-                aria-label={`${Math.ceil(timerProgress)} percent of round time remaining`}
-                className="relative -mx-5 h-1.5 overflow-hidden bg-white/10 sm:mx-0"
-                role="progressbar"
-                aria-valuemin={0}
-                aria-valuemax={100}
-                aria-valuenow={Math.ceil(timerProgress)}
-              >
-                <span
-                  className={`absolute inset-y-0 left-0 transition-[width,background-color] duration-200 ease-linear ${
-                    secondsLeft <= 5 && !roundComplete
-                      ? 'bg-red-500'
-                      : 'bg-tactical-accent'
-                  }`}
-                  style={{ width: `${timerProgress}%` }}
-                />
-              </div>
-
               <div className="flex gap-2 pt-4" aria-label={`Round ${currentRoundIndex + 1} of 5`}>
                 {puzzle.rounds.map((_, index) => (
                   <span
@@ -1122,13 +1087,31 @@ function App() {
                 ))}
               </div>
 
-              <div className="flex flex-col justify-start py-6 sm:justify-center sm:px-8 sm:py-8">
-                <h2 className="text-center font-display text-2xl font-bold leading-snug text-white sm:text-3xl">
+              <div className="flex flex-col justify-start gap-3 py-3 sm:justify-center sm:gap-6 sm:px-8 sm:py-8">
+                <div
+                  aria-label={`${Math.ceil(timerProgress)} percent of round time remaining`}
+                  className="relative h-1.5 overflow-hidden bg-white/10"
+                  role="progressbar"
+                  aria-valuemin={0}
+                  aria-valuemax={100}
+                  aria-valuenow={Math.ceil(timerProgress)}
+                >
+                  <span
+                    className={`absolute inset-y-0 left-0 transition-[width,background-color] duration-200 ease-linear ${
+                      secondsLeft <= 5 && !roundComplete
+                        ? 'bg-red-500 timer-urgent-pulse'
+                        : 'bg-tactical-accent'
+                    }`}
+                    style={{ width: `${timerProgress}%` }}
+                  />
+                </div>
+
+                <h2 className="text-center font-display text-xl font-bold leading-snug text-white sm:text-3xl">
                   {currentRound?.prompt}
                 </h2>
 
                 {roundComplete && roundResult ? (
-                  <div className="mt-4 max-w-xl sm:mt-8">
+                  <div className="max-w-xl">
                     <div
                       className={`border p-5 sm:p-6 ${
                         roundResult.timedOut
@@ -1350,25 +1333,42 @@ function App() {
                     )}
                   </div>
                 ) : (
-                  <form className="mt-6 w-full sm:mt-8" onSubmit={handleGuessSubmit}>
-                    <div className="flex flex-col gap-3 sm:flex-row">
-                      <input
-                        aria-describedby="answer-feedback"
-                        aria-invalid={invalidGuess}
-                        aria-label="Answer"
-                        autoComplete="off"
-                        autoCapitalize="off"
-                        className={`h-14 w-full border bg-tactical-950/70 px-4 font-display text-base text-white outline-none transition placeholder:text-tactical-600 focus:border-tactical-accent focus:ring-1 focus:ring-tactical-accent/40 sm:min-w-0 sm:flex-1 ${
-                          invalidGuess
-                            ? 'animate-shake animate-flash border-rank-champion'
-                            : 'border-white/15'
-                        }`}
-                        id="answer"
-                        onChange={(event) => setGuess(event.target.value)}
-                        placeholder="Enter your answer…"
-                        spellCheck={false}
-                        value={guess}
-                      />
+                  <form className="w-full" onSubmit={handleGuessSubmit}>
+                    <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+                      <div className="flex min-w-0 gap-3 sm:flex-1">
+                        <input
+                          aria-describedby="answer-feedback"
+                          aria-invalid={invalidGuess}
+                          aria-label="Answer"
+                          autoComplete="off"
+                          autoCapitalize="off"
+                          className={`scroll-mt-24 h-14 min-w-0 flex-1 border bg-tactical-950/70 px-4 font-display text-base text-white outline-none transition placeholder:text-tactical-600 focus:border-tactical-accent focus:ring-1 focus:ring-tactical-accent/40 ${
+                            invalidGuess
+                              ? 'animate-shake animate-flash border-rank-champion'
+                              : 'border-white/15'
+                          }`}
+                          id="answer"
+                          onChange={(event) => setGuess(event.target.value)}
+                          placeholder="Enter your answer…"
+                          spellCheck={false}
+                          value={guess}
+                        />
+                        <span
+                          aria-label={
+                            roundComplete
+                              ? 'Round complete'
+                              : `${secondsLeft} seconds remaining`
+                          }
+                          className={`timer-display flex h-14 w-16 shrink-0 items-center justify-center border px-1 font-mono text-sm font-bold tabular-nums sm:w-20 ${
+                            secondsLeft <= 5 && !roundComplete
+                              ? 'timer-urgent-pulse border-red-500/60 bg-red-950/30 text-red-400'
+                              : 'border-white/10 bg-black/20 text-white'
+                          }`}
+                          role={roundComplete ? 'status' : 'timer'}
+                        >
+                          00:{String(secondsLeft).padStart(2, '0')}
+                        </span>
+                      </div>
                       <button
                         className="angled-button h-[3.25rem] w-full bg-tactical-accent py-3.5 font-display text-sm font-bold uppercase tracking-[0.12em] text-tactical-950 transition hover:bg-white disabled:cursor-not-allowed disabled:opacity-40 sm:w-auto sm:shrink-0 sm:px-8"
                         disabled={secondsLeft <= 0}
