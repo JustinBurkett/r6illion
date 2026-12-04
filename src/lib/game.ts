@@ -36,6 +36,9 @@ export interface GameRun {
   started?: boolean
   pausedSeconds?: number | null
   completed: boolean
+  hasCompleted?: boolean
+  bestScore?: number
+  bestTimedOut?: boolean
   timedOut: boolean
   score: number
   streak: number

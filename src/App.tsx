@@ -163,12 +163,17 @@ function App() {
     .map((part) => String(part).padStart(2, '0'))
     .join(':')
   const completedRuns = Object.values(store.runs).filter(
-    (savedRun) => savedRun.completed,
+    (savedRun) => savedRun.completed || savedRun.hasCompleted,
   )
   const highestRank =
     completedRuns.length > 0
       ? completedRuns
-          .map((savedRun) => getOverallRank(savedRun.score, savedRun.timedOut))
+          .map((savedRun) =>
+            getOverallRank(
+              savedRun.bestScore ?? savedRun.score,
+              savedRun.bestTimedOut ?? savedRun.timedOut,
+            ),
+          )
           .sort(
             (left, right) =>
               overallRankOrder.indexOf(right) - overallRankOrder.indexOf(left),
@@ -292,6 +297,7 @@ function App() {
           runs: { ...previous.runs, [key]: nextRun },
         }
       })
+      window.scrollTo(0, 0)
     },
     [currentRoundIndex, todayIndex],
   )
@@ -317,6 +323,18 @@ function App() {
           completed
             ? getFinalStreak(previous, dayIndex)
             : current.streak
+        const previousBest = current.hasCompleted
+          ? {
+              score: current.bestScore ?? current.score,
+              timedOut: current.bestTimedOut ?? current.timedOut,
+            }
+          : null
+        const isNewBest =
+          !previousBest ||
+          overallRankOrder.indexOf(getOverallRank(current.score, current.timedOut)) >
+            overallRankOrder.indexOf(
+              getOverallRank(previousBest.score, previousBest.timedOut),
+            )
         const nextRun: GameRun = {
           ...current,
           currentRoundIndex: nextRoundIndex,
@@ -325,6 +343,13 @@ function App() {
           pausedSeconds: null,
           completed,
           streak,
+          hasCompleted: completed || current.hasCompleted,
+          bestScore: completed && isNewBest
+            ? current.score
+            : current.bestScore ?? previousBest?.score,
+          bestTimedOut: completed && isNewBest
+            ? current.timedOut
+            : current.bestTimedOut ?? previousBest?.timedOut,
         }
 
         return {
@@ -335,6 +360,7 @@ function App() {
               completed ? dayIndex : previous.lastRankedDayIndex,
         }
       })
+      window.scrollTo(0, 0)
     },
     [currentRoundIndex, todayIndex],
   )
@@ -375,9 +401,43 @@ function App() {
         }
       })
       setScreen('game')
+      window.scrollTo(0, 0)
     },
     [todayIndex],
   )
+
+  const playAgain = useCallback(() => {
+    const dayIndex = todayIndex
+    setStore((previous) => {
+      const key = String(dayIndex)
+      const completedRun = previous.runs[key]
+      if (!completedRun?.completed && !completedRun?.hasCompleted) {
+        return previous
+      }
+
+      const nextRun: GameRun = {
+        ...createRun(dayIndex),
+        expiresAt: Date.now() + ROUND_SECONDS * 1000,
+        started: true,
+        hasCompleted: true,
+        bestScore: completedRun.bestScore ?? completedRun.score,
+        bestTimedOut: completedRun.bestTimedOut ?? completedRun.timedOut,
+        streak: completedRun.streak,
+      }
+
+      return {
+        ...previous,
+        runs: { ...previous.runs, [key]: nextRun },
+      }
+    })
+    setRevealState(null)
+    setAnimatedScore(null)
+    setGuess('')
+    setInvalidGuess(false)
+    setNow(Date.now())
+    setScreen('game')
+    window.scrollTo(0, 0)
+  }, [todayIndex])
 
   useEffect(() => {
     if (!roundComplete) return
@@ -613,11 +673,15 @@ function App() {
   }
 
   return (
-    <div className="min-h-screen bg-tactical-950 bg-cross-grid text-tactical-300">
-      <header className="border-b border-white/10 bg-tactical-900/90">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-4 sm:px-8">
+    <div className="min-h-[100dvh] bg-tactical-950 bg-cross-grid text-tactical-300">
+      <header
+        className={`border-b border-white/10 bg-tactical-900/90 ${
+          screen === 'game' && run && !run.completed ? 'hidden sm:block' : ''
+        }`}
+      >
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-2.5 sm:px-8 sm:py-4">
           <a className="flex items-center gap-3" href="#" aria-label="R6 Krillion home">
-            <span className="flex h-10 w-10 items-center justify-center border border-tactical-accent/70 bg-tactical-accent/10 font-display text-xl font-bold text-tactical-accent">
+            <span className="flex h-8 w-8 items-center justify-center border border-tactical-accent/70 bg-tactical-accent/10 font-display text-lg font-bold text-tactical-accent sm:h-10 sm:w-10 sm:text-xl">
               R6
             </span>
             <span>
@@ -635,7 +699,9 @@ function App() {
             )}
             {screen === 'game' && (
               <button
-                className="font-display text-sm font-bold uppercase tracking-[0.13em] text-tactical-300 transition hover:text-tactical-accent"
+                className={`font-display text-sm font-bold uppercase tracking-[0.13em] text-tactical-300 transition hover:text-tactical-accent ${
+                  run && !run.completed ? 'hidden sm:inline-flex' : ''
+                }`}
                 onClick={returnHome}
                 type="button"
               >
@@ -646,7 +712,13 @@ function App() {
         </div>
       </header>
 
-      <main className="mx-auto max-w-6xl px-5 pb-12 pt-7 sm:px-8 sm:pt-10">
+      <main
+        className={`mx-auto max-w-6xl px-5 sm:px-8 ${
+          screen === 'game'
+            ? 'pb-6 pt-3 sm:pb-12 sm:pt-10'
+            : 'pb-12 pt-7 sm:pt-10'
+        }`}
+      >
         {screen === 'home' ? (
           <div className="space-y-6">
             <section className="panel-surface bg-tactical-scanlines relative overflow-hidden px-6 py-10 sm:px-10 sm:py-14">
@@ -719,9 +791,16 @@ function App() {
                         </span>
                       </div>
                     </div>
-                    <div className="mt-7 flex flex-wrap gap-3">
+                    <div className="mt-5 flex flex-wrap gap-3 sm:mt-7">
                       <button
                         className="angled-button bg-tactical-accent px-5 py-3 font-display text-sm font-bold uppercase tracking-[0.13em] text-tactical-950 transition hover:bg-white"
+                        onClick={playAgain}
+                        type="button"
+                      >
+                        Play Again
+                      </button>
+                      <button
+                        className="angled-button border border-white/15 bg-white/[0.04] px-5 py-3 font-display text-sm font-bold uppercase tracking-[0.13em] text-white transition hover:bg-white/10"
                         onClick={viewTodaySummary}
                         type="button"
                       >
@@ -840,7 +919,42 @@ function App() {
           </div>
         ) : (
           <>
-        <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+          {run && !run.completed && (
+            <div className="sticky top-0 z-30 -mx-5 -mt-3 mb-3 flex items-center justify-between gap-2 border-y border-white/10 bg-tactical-900/95 px-3 py-2 backdrop-blur sm:hidden">
+              <button
+                className="shrink-0 font-display text-xs font-bold uppercase tracking-wide text-tactical-300"
+                onClick={returnHome}
+                type="button"
+              >
+                ← Home
+              </button>
+              <span className="shrink-0 font-mono text-[10px] uppercase text-tactical-300">
+                {currentRoundIndex + 1}/5
+              </span>
+              <span className="min-w-0 truncate font-mono text-[10px] tabular-nums text-tactical-accent">
+                {scoreToDisplay.toLocaleString()} MMR
+              </span>
+              <span
+                aria-label={
+                  roundComplete ? 'Round complete' : `${secondsLeft} seconds remaining`
+                }
+                className={`timer-display shrink-0 border px-2 py-1 font-mono text-xs font-bold tabular-nums ${
+                  roundComplete
+                    ? 'border-tactical-accent/40 bg-tactical-accent/10 text-tactical-accent'
+                    : secondsLeft <= 8
+                      ? 'border-rank-champion/50 bg-rank-champion/10 text-rank-champion'
+                      : 'border-white/10 bg-black/20 text-white'
+                }`}
+                role={roundComplete ? 'status' : 'timer'}
+              >
+                {roundComplete
+                  ? 'LOCKED'
+                  : `00:${String(secondsLeft).padStart(2, '0')}`}
+              </span>
+            </div>
+          )}
+
+          <div className="mb-3 hidden flex-wrap items-end justify-between gap-4 sm:mb-8 sm:flex">
           <div>
             <div className="mb-2 flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.24em] text-tactical-400">
               <span className="h-px w-8 bg-tactical-accent" />
@@ -854,7 +968,7 @@ function App() {
               rank, and climb the ladder.
             </p>
           </div>
-          <div className="flex items-center gap-3">
+          <div className="hidden items-center gap-3 sm:flex">
             <div className="border-l border-tactical-accent/60 pl-3">
               <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-tactical-400">
                 Challenge
@@ -986,19 +1100,28 @@ function App() {
                   </p>
                 )}
               </div>
-              <button
-                className="angled-button flex items-center gap-2 bg-tactical-accent px-5 py-3 font-display text-sm font-bold uppercase tracking-[0.13em] text-tactical-950 transition hover:bg-white"
-                onClick={copyResults}
-                type="button"
-              >
-                <span aria-hidden="true">▣</span> Copy results
-              </button>
+              <div className="flex flex-wrap gap-2">
+                <button
+                  className="angled-button bg-tactical-accent px-5 py-3 font-display text-sm font-bold uppercase tracking-[0.13em] text-tactical-950 transition hover:bg-white"
+                  onClick={playAgain}
+                  type="button"
+                >
+                  Play Again
+                </button>
+                <button
+                  className="angled-button flex items-center gap-2 border border-white/15 bg-white/[0.04] px-5 py-3 font-display text-sm font-bold uppercase tracking-[0.13em] text-white transition hover:bg-white/10"
+                  onClick={copyResults}
+                  type="button"
+                >
+                  <span aria-hidden="true">▣</span> Copy results
+                </button>
+              </div>
             </div>
           </section>
         ) : (
-          <section className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_290px]">
-            <div className="panel-surface relative flex min-h-[450px] flex-col overflow-hidden">
-              <div className="flex items-center justify-between border-b border-white/10 px-5 py-4 sm:px-7">
+          <section className="grid gap-3 lg:grid-cols-[minmax(0,1fr)_290px] sm:gap-5">
+            <div className="panel-surface relative flex min-h-0 flex-col overflow-hidden sm:min-h-[450px]">
+              <div className="hidden items-center justify-between border-b border-white/10 px-5 py-4 sm:flex sm:px-7">
                 <div>
                   <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-tactical-400">
                     {puzzle.title}
@@ -1031,7 +1154,7 @@ function App() {
                 </div>
               </div>
 
-              <div className="px-5 pt-6 sm:px-7">
+              <div className="px-4 pt-3 sm:px-7 sm:pt-6">
                 <div className="flex gap-2" aria-label={`Round ${currentRoundIndex + 1} of 5`}>
                   {puzzle.rounds.map((_, index) => (
                     <span
@@ -1049,20 +1172,20 @@ function App() {
                 </div>
               </div>
 
-              <div className="flex flex-1 flex-col justify-center px-5 py-10 sm:px-12">
-                <p className="mb-3 font-mono text-[10px] uppercase tracking-[0.24em] text-tactical-accent">
+              <div className="flex flex-1 flex-col justify-start px-4 py-3 sm:justify-center sm:px-12 sm:py-10">
+                <p className="mb-1 font-mono text-[10px] uppercase tracking-[0.24em] text-tactical-accent sm:mb-3">
                   Identify the answer
                 </p>
-                <h2 className="max-w-2xl font-display text-3xl font-semibold leading-tight text-white sm:text-[2.5rem]">
+                <h2 className="max-w-2xl font-display text-xl font-semibold leading-tight text-white sm:text-[2.5rem]">
                   {currentRound?.prompt}
                 </h2>
-                <p className="mt-4 max-w-lg text-sm leading-6 text-tactical-400">
+                <p className="mt-3 hidden max-w-lg text-sm leading-6 text-tactical-400 sm:block sm:mt-4">
                   Type your answer from memory. Wrong guesses can be retried until
                   the clock runs out.
                 </p>
 
                 {roundComplete && roundResult ? (
-                  <div className="mt-8 max-w-xl">
+                  <div className="mt-4 max-w-xl sm:mt-8">
                     <div
                       className={`border p-5 sm:p-6 ${
                         roundResult.timedOut
@@ -1201,7 +1324,7 @@ function App() {
                               >
                                 <RankLogo tier={tier} />
                               </span>
-                              <span className="mt-2 font-mono text-[7px] font-semibold uppercase tracking-[0.08em] text-tactical-300 sm:text-[9px]">
+                              <span className="mt-1 whitespace-nowrap font-mono text-[8px] font-semibold uppercase tracking-[0.04em] text-tactical-300 min-[380px]:text-[9px] sm:mt-2 sm:text-xs">
                                 {tier}
                               </span>
                             </div>
@@ -1284,8 +1407,8 @@ function App() {
                     )}
                   </div>
                 ) : (
-                  <form className="mt-8 max-w-xl" onSubmit={handleGuessSubmit}>
-                    <label className="mb-2 block font-mono text-[10px] uppercase tracking-[0.18em] text-tactical-400" htmlFor="answer">
+                  <form className="mt-3 max-w-xl sm:mt-8" onSubmit={handleGuessSubmit}>
+                    <label className="mb-1 block font-mono text-[10px] uppercase tracking-[0.18em] text-tactical-400 sm:mb-2" htmlFor="answer">
                       Your answer
                     </label>
                     <div
@@ -1298,7 +1421,7 @@ function App() {
                       <input
                         autoComplete="off"
                         autoCapitalize="off"
-                        className="min-w-0 flex-1 bg-transparent px-4 py-4 font-display text-lg text-white outline-none placeholder:text-tactical-600"
+                        className="min-w-0 flex-1 bg-transparent px-3 py-2.5 font-display text-base text-white outline-none placeholder:text-tactical-600 sm:px-4 sm:py-4 sm:text-lg"
                         id="answer"
                         onChange={(event) => setGuess(event.target.value)}
                         placeholder="Enter your answer…"
