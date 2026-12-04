@@ -739,7 +739,7 @@ function App() {
                 </h1>
                 <p className="mt-6 max-w-2xl text-sm leading-6 text-tactical-300 sm:text-base">
                   5 rounds. 25 seconds per round. Guess the rarest valid Siege
-                  answer to hit Champion.
+                  answer to hit Champion. Unlike Gmedure, who has never hit Champion.
                 </p>
               </div>
             </section>
