@@ -1,0 +1,95 @@
+- generic [ref=e3]:
+  - banner [ref=e4]:
+    - generic [ref=e5]:
+      - link "R6 Krillion home" [ref=e6] [cursor=pointer]:
+        - /url: "#"
+        - generic [ref=e7]: R6
+        - generic [ref=e8]:
+          - generic [ref=e9]: Krillion
+          - generic [ref=e10]: Daily knowledge op
+      - button "Previous days" [active] [ref=e12] [cursor=pointer]
+  - main [ref=e13]:
+    - generic [ref=e14]:
+      - generic [ref=e15]:
+        - generic [ref=e16]: Tactical trivia // Daily challenge
+        - heading "R6 Krillion" [level=1] [ref=e18]
+        - paragraph [ref=e19]: Five rounds. Twenty-five seconds each. Recall the answer, lock your rank, and climb the ladder.
+      - generic [ref=e20]:
+        - generic [ref=e21]:
+          - paragraph [ref=e22]: Challenge
+          - paragraph [ref=e23]: "#2"
+        - generic [ref=e24]:
+          - paragraph [ref=e25]: Date
+          - paragraph [ref=e26]: Dec 2, 2026
+        - generic [ref=e27]: Ranked
+    - generic [ref=e90]:
+      - generic [ref=e91]:
+        - generic [ref=e92]:
+          - paragraph [ref=e93]: Operation complete
+          - heading "Gold" [level=2] [ref=e94]
+        - generic [ref=e95]:
+          - paragraph [ref=e96]: Final MMR
+          - paragraph [ref=e97]: 2,150
+          - paragraph [ref=e98]: 🔥 1 day streak
+      - generic [ref=e99]:
+        - generic [ref=e100]:
+          - generic [ref=e101]: "01"
+          - generic [ref=e102]:
+            - paragraph [ref=e103]: Name a base-game (Pathfinder) Attacker from Year 0.
+            - paragraph [ref=e104]: Thatcher
+            - paragraph [ref=e105]: "Top answer: Montagne"
+          - generic [ref=e106]: Silver · +200
+        - generic [ref=e107]:
+          - generic [ref=e108]: "02"
+          - generic [ref=e109]:
+            - paragraph [ref=e110]: Name an original Attacker who can deploy a breaching charge.
+            - paragraph [ref=e111]: Ash
+            - paragraph [ref=e112]: "Top answer: Glaz"
+          - generic [ref=e113]: Bronze · +100
+        - generic [ref=e114]:
+          - generic [ref=e115]: "03"
+          - generic [ref=e116]:
+            - paragraph [ref=e117]: Name a launch map that is set in a residential neighborhood.
+            - paragraph [ref=e118]: Clubhouse
+            - paragraph [ref=e119]: "Top answer: Consulate"
+          - generic [ref=e120]: Diamond · +750
+        - generic [ref=e121]:
+          - generic [ref=e122]: "04"
+          - generic [ref=e123]:
+            - paragraph [ref=e124]: Name an original Defender who can deploy a Nitro Cell.
+            - paragraph [ref=e125]: Bandit
+          - generic [ref=e126]: Champion · +1000
+        - generic [ref=e127]:
+          - generic [ref=e128]: "05"
+          - generic [ref=e129]:
+            - paragraph [ref=e130]: Name an Operator whose codename begins with a vowel.
+            - paragraph [ref=e131]: Ash
+            - paragraph [ref=e132]: "Top answer: Echo"
+          - generic [ref=e133]: Bronze · +100
+      - generic [ref=e134]:
+        - generic [ref=e135]:
+          - paragraph [ref=e136]: Share card
+          - paragraph [ref=e137]: ⬜🟫🟪🟥🟫
+        - button "Copy results" [ref=e138] [cursor=pointer]:
+          - generic [aria-hidden] [ref=e139]: ▣
+          - text: Copy results
+    - generic [ref=e86]:
+      - generic [ref=e87]: Unofficial fan-made trivia · Not affiliated with Ubisoft
+      - generic [ref=e88]: Daily reset · 12/2/2026
+  - dialog "Previous days" [ref=e141]:
+    - generic [ref=e142]:
+      - generic [ref=e143]:
+        - paragraph [ref=e144]: Mission archive
+        - heading "Previous days" [level=2] [ref=e145]
+      - button "Close archive" [ref=e146] [cursor=pointer]: ×
+    - generic [ref=e147]:
+      - 'button "Today · #2 Dec 2, 2026 Ranked" [ref=e148] [cursor=pointer]':
+        - generic [ref=e149]:
+          - generic [ref=e150]: "Today · #2"
+          - generic [ref=e151]: Dec 2, 2026
+        - generic [ref=e152]: Ranked
+      - 'button "Challenge #1 Dec 1, 2026 Unranked" [ref=e153] [cursor=pointer]':
+        - generic [ref=e154]:
+          - generic [ref=e155]: "Challenge #1"
+          - generic [ref=e156]: Dec 1, 2026
+        - generic [ref=e157]: Unranked

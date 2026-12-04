@@ -1,0 +1,84 @@
+- generic [ref=e3]:
+  - banner [ref=e4]:
+    - generic [ref=e5]:
+      - link "R6 Krillion home" [ref=e6] [cursor=pointer]:
+        - /url: "#"
+        - generic [ref=e7]: R6
+        - generic [ref=e8]:
+          - generic [ref=e9]: Krillion
+          - generic [ref=e10]: Daily knowledge op
+      - button "Previous days" [ref=e12] [cursor=pointer]
+  - main [ref=e13]:
+    - generic [ref=e14]:
+      - generic [ref=e15]:
+        - generic [ref=e16]: Tactical trivia // Daily challenge
+        - heading "R6 Krillion" [level=1] [ref=e18]
+        - paragraph [ref=e19]: Five rounds. Twenty-five seconds each. Recall the answer, lock your rank, and climb the ladder.
+      - generic [ref=e20]:
+        - generic [ref=e21]:
+          - paragraph [ref=e22]: Challenge
+          - paragraph [ref=e23]: "#2"
+        - generic [ref=e24]:
+          - paragraph [ref=e25]: Date
+          - paragraph [ref=e26]: Dec 2, 2026
+        - generic [ref=e27]: Ranked
+    - generic [ref=e28]:
+      - generic [ref=e29]:
+        - generic [ref=e30]:
+          - generic [ref=e31]:
+            - paragraph [ref=e32]: First Wave
+            - paragraph [ref=e33]: Round 1 / 05
+          - status "Round complete" [ref=e90]
+        - generic "Round 1 of 5" [ref=e37]
+        - generic [ref=e43]:
+          - paragraph [ref=e44]: Identify the answer
+          - heading "Name a base-game (Pathfinder) Attacker from Year 0." [level=2] [ref=e45]
+          - paragraph [ref=e46]: Type your answer from memory. Wrong guesses can be retried until the clock runs out.
+          - generic [ref=e91]:
+            - generic [ref=e92]:
+              - paragraph [ref=e93]: Round result
+              - paragraph [ref=e94]: Ash
+              - generic [ref=e95]:
+                - generic [ref=e96]: Bronze
+                - generic [ref=e97]: +100 MMR
+              - paragraph [ref=e98]:
+                - text: Updated total ·
+                - generic [ref=e99]: 100 MMR
+              - paragraph [ref=e100]: "Champion answer: Montagne"
+            - button "Next Round →" [ref=e101] [cursor=pointer]
+        - generic [ref=e53]:
+          - generic [ref=e54]: Answers only · No hints
+          - generic [ref=e55]: Round value · Rank-based MMR
+      - complementary [ref=e56]:
+        - generic [ref=e57]:
+          - generic [ref=e58]:
+            - paragraph [ref=e59]: Field intel
+            - heading "Rank ladder" [level=3] [ref=e60]
+          - generic [ref=e61]: PER ROUND
+        - generic [ref=e62]:
+          - generic [ref=e63]:
+            - generic [ref=e64]: Champion
+            - generic [ref=e65]: +1,000 MMR
+          - generic [ref=e66]:
+            - generic [ref=e67]: Diamond
+            - generic [ref=e68]: +750 MMR
+          - generic [ref=e69]:
+            - generic [ref=e70]: Emerald
+            - generic [ref=e71]: +500 MMR
+          - generic [ref=e72]:
+            - generic [ref=e73]: Gold
+            - generic [ref=e74]: +350 MMR
+          - generic [ref=e75]:
+            - generic [ref=e76]: Silver
+            - generic [ref=e77]: +200 MMR
+          - generic [ref=e78]:
+            - generic [ref=e79]: Bronze
+            - generic [ref=e80]: +100 MMR
+        - generic [ref=e81]:
+          - generic [ref=e82]:
+            - generic [ref=e83]: Current score
+            - generic [ref=e84]: "100"
+          - paragraph [ref=e85]: No speed bonus. Every second is yours to use.
+    - generic [ref=e86]:
+      - generic [ref=e87]: Unofficial fan-made trivia · Not affiliated with Ubisoft
+      - generic [ref=e88]: Daily reset · 12/2/2026

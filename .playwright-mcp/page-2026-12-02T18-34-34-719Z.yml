@@ -1,0 +1,78 @@
+- generic [ref=e3]:
+  - banner [ref=e4]:
+    - generic [ref=e5]:
+      - link "R6 Krillion home" [ref=e6] [cursor=pointer]:
+        - /url: "#"
+        - generic [ref=e7]: R6
+        - generic [ref=e8]:
+          - generic [ref=e9]: Krillion
+          - generic [ref=e10]: Daily knowledge op
+      - button "Previous days" [ref=e12] [cursor=pointer]
+  - main [ref=e13]:
+    - generic [ref=e14]:
+      - generic [ref=e15]:
+        - generic [ref=e16]: Tactical trivia // Daily challenge
+        - heading "R6 Krillion" [level=1] [ref=e18]
+        - paragraph [ref=e19]: Five rounds. Twenty-five seconds each. Recall the answer, lock your rank, and climb the ladder.
+      - generic [ref=e20]:
+        - generic [ref=e21]:
+          - paragraph [ref=e22]: Challenge
+          - paragraph [ref=e23]: "#2"
+        - generic [ref=e24]:
+          - paragraph [ref=e25]: Date
+          - paragraph [ref=e26]: Dec 2, 2026
+        - generic [ref=e27]: Ranked
+    - generic [ref=e28]:
+      - generic [ref=e29]:
+        - generic [ref=e30]:
+          - paragraph [ref=e31]: Operation complete
+          - heading "Gold" [level=2] [ref=e32]
+        - generic [ref=e33]:
+          - paragraph [ref=e34]: Final MMR
+          - paragraph [ref=e35]: 2,150
+          - paragraph [ref=e36]: 🔥 1 day streak
+      - generic [ref=e37]:
+        - generic [ref=e38]:
+          - generic [ref=e39]: "01"
+          - generic [ref=e40]:
+            - paragraph [ref=e41]: Name a base-game (Pathfinder) Attacker from Year 0.
+            - paragraph [ref=e42]: Thatcher
+            - paragraph [ref=e43]: "Top answer: Montagne"
+          - generic [ref=e44]: Silver · +200
+        - generic [ref=e45]:
+          - generic [ref=e46]: "02"
+          - generic [ref=e47]:
+            - paragraph [ref=e48]: Name an original Attacker who can deploy a breaching charge.
+            - paragraph [ref=e49]: Ash
+            - paragraph [ref=e50]: "Top answer: Glaz"
+          - generic [ref=e51]: Bronze · +100
+        - generic [ref=e52]:
+          - generic [ref=e53]: "03"
+          - generic [ref=e54]:
+            - paragraph [ref=e55]: Name a launch map that is set in a residential neighborhood.
+            - paragraph [ref=e56]: Clubhouse
+            - paragraph [ref=e57]: "Top answer: Consulate"
+          - generic [ref=e58]: Diamond · +750
+        - generic [ref=e59]:
+          - generic [ref=e60]: "04"
+          - generic [ref=e61]:
+            - paragraph [ref=e62]: Name an original Defender who can deploy a Nitro Cell.
+            - paragraph [ref=e63]: Bandit
+          - generic [ref=e64]: Champion · +1000
+        - generic [ref=e65]:
+          - generic [ref=e66]: "05"
+          - generic [ref=e67]:
+            - paragraph [ref=e68]: Name an Operator whose codename begins with a vowel.
+            - paragraph [ref=e69]: Ash
+            - paragraph [ref=e70]: "Top answer: Echo"
+          - generic [ref=e71]: Bronze · +100
+      - generic [ref=e72]:
+        - generic [ref=e73]:
+          - paragraph [ref=e74]: Share card
+          - paragraph [ref=e75]: ⬜🟫🟪🟥🟫
+        - button "Copy results" [ref=e76] [cursor=pointer]:
+          - generic [aria-hidden] [ref=e77]: ▣
+          - text: Copy results
+    - generic [ref=e78]:
+      - generic [ref=e79]: Unofficial fan-made trivia · Not affiliated with Ubisoft
+      - generic [ref=e80]: Daily reset · 12/2/2026

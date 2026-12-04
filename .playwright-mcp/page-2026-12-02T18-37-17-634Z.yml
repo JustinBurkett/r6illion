@@ -1,0 +1,81 @@
+- generic [ref=f1e3]:
+  - banner [ref=f1e4]:
+    - generic [ref=f1e5]:
+      - link "R6 Krillion home" [ref=f1e6] [cursor=pointer]:
+        - /url: "#"
+        - generic [ref=f1e7]: R6
+        - generic [ref=f1e8]:
+          - generic [ref=f1e9]: Krillion
+          - generic [ref=f1e10]: Daily knowledge op
+      - button "Previous days" [ref=f1e12] [cursor=pointer]
+  - main [ref=f1e13]:
+    - generic [ref=f1e14]:
+      - generic [ref=f1e15]:
+        - generic [ref=f1e16]: Tactical trivia // Daily challenge
+        - heading "R6 Krillion" [level=1] [ref=f1e18]
+        - paragraph [ref=f1e19]: Five rounds. Twenty-five seconds each. Recall the answer, lock your rank, and climb the ladder.
+      - generic [ref=f1e20]:
+        - generic [ref=f1e21]:
+          - paragraph [ref=f1e22]: Challenge
+          - paragraph [ref=f1e23]: "#2"
+        - generic [ref=f1e24]:
+          - paragraph [ref=f1e25]: Date
+          - paragraph [ref=f1e26]: Dec 2, 2026
+        - generic [ref=f1e27]: Ranked
+    - generic [ref=f1e28]:
+      - generic [ref=f1e29]:
+        - generic [ref=f1e30]:
+          - generic [ref=f1e31]:
+            - paragraph [ref=f1e32]: First Wave
+            - paragraph [ref=f1e33]: Round 3 / 05
+          - timer "25 seconds remaining" [ref=f1e94]:
+            - generic [ref=f1e35]: TIME
+            - text: 00:25
+        - generic "Round 3 of 5" [ref=f1e95]
+        - generic [ref=f1e43]:
+          - paragraph [ref=f1e44]: Identify the answer
+          - heading "Name a launch map that is set in a residential neighborhood." [level=2] [ref=f1e96]
+          - paragraph [ref=f1e46]: Type your answer from memory. Wrong guesses can be retried until the clock runs out.
+          - generic [ref=f1e97]:
+            - generic [ref=f1e98]: Your answer
+            - generic [ref=f1e99]:
+              - textbox "Your answer" [ref=f1e100]:
+                - /placeholder: Enter your answer…
+              - button "Lock in" [ref=f1e101] [cursor=pointer]
+            - paragraph [ref=f1e102]: Invalid answer — try again.
+        - generic [ref=f1e58]:
+          - generic [ref=f1e59]: Answers only · No hints
+          - generic [ref=f1e60]: Round value · Rank-based MMR
+      - complementary [ref=f1e61]:
+        - generic [ref=f1e62]:
+          - generic [ref=f1e63]:
+            - paragraph [ref=f1e64]: Field intel
+            - heading "Rank ladder" [level=3] [ref=f1e65]
+          - generic [ref=f1e66]: PER ROUND
+        - generic [ref=f1e67]:
+          - generic [ref=f1e68]:
+            - generic [ref=f1e69]: Champion
+            - generic [ref=f1e70]: +1,000 MMR
+          - generic [ref=f1e71]:
+            - generic [ref=f1e72]: Diamond
+            - generic [ref=f1e73]: +750 MMR
+          - generic [ref=f1e74]:
+            - generic [ref=f1e75]: Emerald
+            - generic [ref=f1e76]: +500 MMR
+          - generic [ref=f1e77]:
+            - generic [ref=f1e78]: Gold
+            - generic [ref=f1e79]: +350 MMR
+          - generic [ref=f1e80]:
+            - generic [ref=f1e81]: Silver
+            - generic [ref=f1e82]: +200 MMR
+          - generic [ref=f1e83]:
+            - generic [ref=f1e84]: Bronze
+            - generic [ref=f1e85]: +100 MMR
+        - generic [ref=f1e86]:
+          - generic [ref=f1e87]:
+            - generic [ref=f1e88]: Current score
+            - generic [ref=f1e89]: "100"
+          - paragraph [ref=f1e90]: No speed bonus. Every second is yours to use.
+    - generic [ref=f1e91]:
+      - generic [ref=f1e92]: Unofficial fan-made trivia · Not affiliated with Ubisoft
+      - generic [ref=f1e93]: Daily reset · 12/2/2026
