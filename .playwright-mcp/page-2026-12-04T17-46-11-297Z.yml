@@ -1,0 +1,23 @@
+- generic [ref=e3]:
+  - generic [ref=e4]: "DEV PREVIEW: 2026-12-06"
+  - main [ref=e12]:
+    - generic [ref=e13]:
+      - button "← Home" [ref=e55] [cursor=pointer]
+      - generic [ref=e56]: 1/5
+      - generic [ref=e57]: 0 MMR
+    - generic [ref=e59]:
+      - generic "Round 1 of 5" [ref=e60]
+      - generic [ref=e66]:
+        - progressbar "99 percent of round time remaining" [ref=e67]
+        - heading "Name a Defender released in Year 1 or Year 2." [level=2] [ref=e69]
+        - generic [ref=e70]:
+          - generic [ref=e71]:
+            - generic [ref=e72]:
+              - textbox "Answer" [ref=e73]:
+                - /placeholder: Enter your answer…
+              - timer "25 seconds remaining" [ref=e74]: 00:25
+            - button "Lock in" [ref=e75] [cursor=pointer]
+          - paragraph [ref=e76]: Invalid answer — try again.
+    - generic [ref=e77]:
+      - generic [ref=e78]: Unofficial fan-made trivia · Not affiliated with Ubisoft
+      - generic [ref=e79]: Daily reset · 12/6/2026

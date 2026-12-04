@@ -1,0 +1,48 @@
+- generic [ref=e3]:
+  - generic [ref=e4]: "DEV PREVIEW: 2026-12-06"
+  - banner [ref=e5]:
+    - link "R6 Krillion home" [ref=e7] [cursor=pointer]:
+      - /url: "#"
+      - generic [ref=e8]: R6
+      - generic [ref=e9]:
+        - generic [ref=e10]: Krillion
+        - generic [ref=e11]: Daily knowledge op
+  - main [ref=e12]:
+    - generic [ref=e13]:
+      - generic [ref=e16]:
+        - paragraph [ref=e17]: Tactical lobby // Daily operation
+        - heading "R6 Krillion" [level=1] [ref=e19]
+        - paragraph [ref=e20]: 5 rounds. 25 seconds per round. Guess the rarest valid Siege answer to hit Champion. Unlike Gmedure, who has never hit Champion.
+      - generic [ref=e21]:
+        - generic [ref=e22]:
+          - generic [ref=e23]:
+            - generic [ref=e24]: "Daily #3"
+            - generic [ref=e25]: Dec 6, 2026
+            - generic [ref=e26]: Ranked
+          - generic [ref=e27]:
+            - generic [ref=e28]:
+              - heading "Your daily op is ready" [level=2] [ref=e29]
+              - paragraph [ref=e30]: Deploy when ready. Your first timer starts on entry.
+            - button "Play Daily" [ref=e31] [cursor=pointer]
+        - generic [ref=e33]:
+          - paragraph [ref=e34]: Board status
+          - paragraph [ref=e35]: Awaiting deployment
+      - region "Player career statistics" [ref=e36]:
+        - generic [ref=e37]:
+          - paragraph [ref=e38]: Current streak
+          - paragraph [ref=e39]: 1 days
+        - generic [ref=e40]:
+          - paragraph [ref=e41]: Boards played
+          - paragraph [ref=e42]: "1"
+        - generic [ref=e43]:
+          - paragraph [ref=e44]: Highest rank
+          - paragraph [ref=e45]: Gold
+      - group [ref=e46]:
+        - generic "Field manual How to play // Rank tiers +" [ref=e47] [cursor=pointer]:
+          - generic [ref=e48]:
+            - generic [ref=e49]: Field manual
+            - generic [ref=e50]: How to play // Rank tiers
+          - generic [ref=e51]: +
+      - generic [ref=e52]:
+        - generic [ref=e53]: Unofficial fan-made trivia · Not affiliated with Ubisoft
+        - generic [ref=e54]: Daily reset · 12/6/2026

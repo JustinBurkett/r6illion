@@ -1,6 +1,6 @@
 import { puzzles, type PuzzleAnswer, type RankTier } from '../data/puzzles'
 
-export const START_DATE = '2026-12-01'
+export const START_DATE = '2026-12-04'
 export const ROUND_SECONDS = 25
 export const STORAGE_KEY = 'r6-krillion:v1'
 
@@ -71,15 +71,45 @@ export function normalizeAnswer(value: string): string {
     .replace(/[^a-z0-9]/g, '')
 }
 
+export function getDevDateOverride(): string | null {
+  if (!import.meta.env.DEV || typeof window === 'undefined') return null
+
+  const dateValue = new URLSearchParams(window.location.search).get('date')
+  if (!dateValue || !/^\d{4}-\d{2}-\d{2}$/.test(dateValue)) return null
+
+  const parsedDate = new Date(`${dateValue}T00:00:00.000Z`)
+  if (
+    Number.isNaN(parsedDate.getTime()) ||
+    parsedDate.toISOString().slice(0, 10) !== dateValue
+  ) {
+    return null
+  }
+
+  return dateValue
+}
+
 export function getTodayIndex(now = new Date()): number {
   const [year, month, day] = START_DATE.split('-').map(Number)
-  const localToday = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate())
+  const dateOverride = getDevDateOverride()
+  const localToday = dateOverride
+    ? new Date(`${dateOverride}T00:00:00.000Z`).getTime()
+    : Date.UTC(now.getFullYear(), now.getMonth(), now.getDate())
   const launch = Date.UTC(year, month - 1, day)
   return Math.max(0, Math.floor((localToday - launch) / 86_400_000))
 }
 
 export function getPuzzleForDay(dayIndex: number) {
-  return puzzles[dayIndex % puzzles.length]
+  const date = getDateForDay(dayIndex)
+  const dateKey = [
+    date.getFullYear(),
+    String(date.getMonth() + 1).padStart(2, '0'),
+    String(date.getDate()).padStart(2, '0'),
+  ].join('-')
+
+  return (
+    puzzles.find((puzzle) => puzzle.date === dateKey) ??
+    puzzles[dayIndex % puzzles.length]
+  )
 }
 
 export function getDateForDay(dayIndex: number): Date {

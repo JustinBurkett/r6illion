@@ -12,6 +12,7 @@ import {
   getOverallRank,
   getPuzzleForDay,
   getShareSquare,
+  getDevDateOverride,
   getTodayIndex,
   findAnswer,
   createRun,
@@ -101,6 +102,7 @@ function RankLogo({ tier }: { tier: RankTier }) {
 
 function App() {
   const [todayIndex, setTodayIndex] = useState(() => getTodayIndex())
+  const devDateOverride = getDevDateOverride()
   const [screen, setScreen] = useState<'home' | 'game'>('home')
   const [store, setStore] = useState<GameStore>(() => loadStore())
   const [now, setNow] = useState(Date.now())
@@ -678,6 +680,11 @@ function App() {
 
   return (
     <div className="min-h-[100dvh] bg-tactical-950 bg-cross-grid text-tactical-300">
+      {devDateOverride && (
+        <span className="fixed right-3 top-3 z-[60] border border-tactical-accent/30 bg-tactical-950/90 px-2 py-1 font-mono text-[9px] uppercase tracking-[0.14em] text-tactical-400 backdrop-blur">
+          DEV PREVIEW: {devDateOverride}
+        </span>
+      )}
       <header
         className={`border-b border-white/10 bg-tactical-900/90 ${
           screen === 'game' && run && !run.completed ? 'hidden' : ''
