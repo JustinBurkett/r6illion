@@ -8,7 +8,7 @@ export const RANK_POINTS: Record<RankTier, number> = {
   Bronze: 100,
   Silver: 200,
   Gold: 350,
-  Emerald: 500,
+  Platinum: 500,
   Diamond: 750,
   Champion: 1000,
 }
@@ -17,7 +17,7 @@ export const RANK_COLORS: Record<RankTier, string> = {
   Bronze: 'bronze',
   Silver: 'silver',
   Gold: 'gold',
-  Emerald: 'emerald',
+  Platinum: 'platinum',
   Diamond: 'diamond',
   Champion: 'champion',
 }
@@ -52,6 +52,10 @@ export const emptyStore = (): GameStore => ({
   currentStreak: 0,
   lastRankedDayIndex: null,
 })
+
+function isLegacyEmeraldTier(tier: unknown): boolean {
+  return tier === 'Emerald'
+}
 
 export function normalizeAnswer(value: string): string {
   return value
@@ -122,7 +126,7 @@ export function getOverallRank(score: number, timedOut: boolean): string {
   let rank = 'Copper'
   if (score >= 4250) rank = 'Champion'
   else if (score >= 3250) rank = 'Diamond I'
-  else if (score >= 2500) rank = 'Emerald'
+  else if (score >= 2500) rank = 'Platinum'
   else if (score >= 1750) rank = 'Gold'
   else if (score >= 1000) rank = 'Silver'
   else if (score >= 500) rank = 'Bronze'
@@ -147,7 +151,15 @@ export function loadStore(): GameStore {
       typeof parsed.currentStreak === 'number' &&
       'lastRankedDayIndex' in parsed
     ) {
-      return parsed as GameStore
+      const store = parsed as GameStore
+      for (const savedRun of Object.values(store.runs)) {
+        for (const result of savedRun.rounds) {
+          if (result?.answer && isLegacyEmeraldTier(result.answer.tier)) {
+            result.answer.tier = 'Platinum'
+          }
+        }
+      }
+      return store
     }
 
     throw new Error('Saved game data has an unexpected format.')
@@ -181,7 +193,7 @@ export function getFinalStreak(
 export function getFinalRank(points: number): RankTier | 'Copper' {
   if (points >= 1000) return 'Champion'
   if (points >= 750) return 'Diamond'
-  if (points >= 500) return 'Emerald'
+  if (points >= 500) return 'Platinum'
   if (points >= 350) return 'Gold'
   if (points >= 200) return 'Silver'
   if (points >= 100) return 'Bronze'
@@ -193,7 +205,7 @@ export function getShareSquare(result: RoundResult | null): string {
   const squares: Record<RankTier, string> = {
     Champion: '🟥',
     Diamond: '🟪',
-    Emerald: '🟩',
+    Platinum: '🟦',
     Gold: '🟨',
     Silver: '⬜',
     Bronze: '🟫',

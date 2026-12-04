@@ -29,43 +29,43 @@ const rankBadgeClasses: Record<RankTier, string> = {
   Bronze: 'border-rank-bronze/40 bg-rank-bronze/10 text-rank-bronze',
   Silver: 'border-rank-silver/40 bg-rank-silver/10 text-rank-silver',
   Gold: 'border-rank-gold/40 bg-rank-gold/10 text-rank-gold',
-  Emerald: 'border-rank-emerald/40 bg-rank-emerald/10 text-rank-emerald',
+  Platinum: 'border-rank-platinum/40 bg-rank-platinum/10 text-rank-platinum',
   Diamond: 'border-rank-diamond/40 bg-rank-diamond/10 text-rank-diamond',
   Champion: 'border-rank-champion/40 bg-rank-champion/10 text-rank-champion',
+}
+
+const rankColorClasses: Record<RankTier, string> = {
+  Bronze: 'text-rank-bronze',
+  Silver: 'text-rank-silver',
+  Gold: 'text-rank-gold',
+  Platinum: 'text-rank-platinum',
+  Diamond: 'text-rank-diamond',
+  Champion: 'text-rank-champion',
 }
 
 const rankTiers: RankTier[] = [
   'Bronze',
   'Silver',
   'Gold',
-  'Emerald',
+  'Platinum',
   'Diamond',
   'Champion',
 ]
 
-const rankBarWidths: Record<RankTier, string> = {
-  Bronze: '100%',
-  Silver: '84%',
-  Gold: '68%',
-  Emerald: '52%',
-  Diamond: '36%',
-  Champion: '22%',
-}
-
-const rankGlowClasses: Record<RankTier, string> = {
-  Bronze: 'border-rank-bronze bg-rank-bronze/20 shadow-[0_0_22px_rgba(166,106,66,0.35)]',
-  Silver: 'border-rank-silver bg-rank-silver/20 shadow-[0_0_22px_rgba(196,204,212,0.35)]',
-  Gold: 'border-rank-gold bg-rank-gold/20 shadow-[0_0_22px_rgba(240,200,75,0.35)]',
-  Emerald: 'border-rank-emerald bg-rank-emerald/20 shadow-[0_0_22px_rgba(86,207,138,0.35)]',
-  Diamond: 'border-rank-diamond bg-rank-diamond/20 shadow-[0_0_22px_rgba(177,139,255,0.35)]',
-  Champion: 'border-rank-champion bg-rank-champion/20 shadow-[0_0_22px_rgba(240,75,86,0.35)]',
+const RANK_IMAGES: Record<RankTier, string> = {
+  Bronze: '/ranks/bronze.svg',
+  Silver: '/ranks/silver.svg',
+  Gold: '/ranks/gold.png',
+  Platinum: '/ranks/platinum.png',
+  Diamond: '/ranks/diamond.png',
+  Champion: '/ranks/champion.png',
 }
 
 interface RevealState {
   dayIndex: number
   roundIndex: number
   phase: 'diving' | 'landed'
-  markerStarted: boolean
+  sweepStarted: boolean
   activeTierIndex: number
 }
 
@@ -74,10 +74,30 @@ const overallRankOrder = [
   'Bronze',
   'Silver',
   'Gold',
-  'Emerald',
+  'Platinum',
   'Diamond I',
   'Champion',
 ]
+
+function RankLogo({ tier }: { tier: RankTier }) {
+  const [imageFailed, setImageFailed] = useState(false)
+
+  return imageFailed ? (
+    <span
+      aria-hidden="true"
+      className={`rank-logo-fallback ${rankColorClasses[tier]}`}
+    >
+      {tier[0]}
+    </span>
+  ) : (
+    <img
+      alt=""
+      className="h-full w-full object-contain"
+      onError={() => setImageFailed(true)}
+      src={RANK_IMAGES[tier]}
+    />
+  )
+}
 
 function App() {
   const [todayIndex, setTodayIndex] = useState(() => getTodayIndex())
@@ -112,6 +132,7 @@ function App() {
   const targetTierIndex = roundResult?.answer
     ? rankTiers.indexOf(roundResult.answer.tier)
     : 0
+  const sweepDuration = 500 + (1700 * targetTierIndex) / (rankTiers.length - 1)
   const isScoreAnimating =
     Boolean(matchingReveal && revealState?.phase === 'landed') &&
     Boolean(roundResult?.answer && run)
@@ -381,8 +402,7 @@ function App() {
       return
     }
 
-    const duration = 600 + (1600 * targetTierIndex) / (rankTiers.length - 1)
-    const stepDuration = duration / Math.max(targetTierIndex, 1)
+    const duration = sweepDuration
     const matchesCurrentRound = (state: RevealState | null) =>
       state !== null &&
       state.dayIndex === todayIndex &&
@@ -391,20 +411,24 @@ function App() {
     const animationFrame = window.requestAnimationFrame(() => {
       setRevealState((state) =>
         state && matchesCurrentRound(state)
-          ? { ...state, markerStarted: true }
+          ? { ...state, sweepStarted: true }
           : state,
       )
     })
     const stageTimers = rankTiers
       .slice(1, targetTierIndex + 1)
       .map((_, index) =>
-        window.setTimeout(() => {
-          setRevealState((state) =>
-            state && matchesCurrentRound(state)
-              ? { ...state, activeTierIndex: index + 1 }
-              : state,
-          )
-        }, stepDuration * (index + 1)),
+        window.setTimeout(
+          () => {
+            setRevealState((state) =>
+              state && matchesCurrentRound(state)
+                ? { ...state, activeTierIndex: index + 1 }
+                : state,
+            )
+          },
+          duration *
+            (1 - Math.sqrt(1 - (index + 1) / targetTierIndex)),
+        ),
       )
     const finishTimer = window.setTimeout(() => {
       setRevealState((state) =>
@@ -412,7 +436,7 @@ function App() {
           ? {
               ...state,
               phase: 'landed',
-              markerStarted: true,
+              sweepStarted: true,
               activeTierIndex: targetTierIndex,
             }
           : state,
@@ -430,6 +454,7 @@ function App() {
     matchingReveal,
     revealState?.phase,
     targetTierIndex,
+    sweepDuration,
     todayIndex,
     currentRoundIndex,
   ])
@@ -507,7 +532,7 @@ function App() {
       dayIndex: todayIndex,
       roundIndex: currentRoundIndex,
       phase: 'diving',
-      markerStarted: false,
+      sweepStarted: false,
       activeTierIndex: 0,
     })
   }
@@ -786,7 +811,7 @@ function App() {
                         ['Bronze', '+100 MMR'],
                         ['Silver', '+200 MMR'],
                         ['Gold', '+350 MMR'],
-                        ['Emerald', '+500 MMR'],
+                        ['Platinum', '+500 MMR'],
                         ['Diamond', '+750 MMR'],
                         ['Champion', '+1,000 MMR'],
                       ] as const
@@ -1045,35 +1070,34 @@ function App() {
                           : 'border-tactical-accent/30 bg-black/25'
                       }`}
                     >
-                      <p
-                        className={`font-mono text-[10px] uppercase tracking-[0.2em] ${
-                          roundResult.timedOut
-                            ? 'text-rank-champion'
-                            : 'text-tactical-accent'
-                        }`}
-                      >
-                        {roundResult.timedOut ? 'Round result // Timeout' : 'Ranked distribution dive'}
-                      </p>
                       {roundResult.timedOut ? (
                         <div className="mt-3 flex flex-wrap items-baseline justify-between gap-2">
+                          <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-rank-champion">
+                            Round result // Timeout
+                          </p>
                           <p className="font-display text-xl font-bold text-rank-champion sm:text-2xl">
                             TIME EXPIRED — 0 MMR
                           </p>
                         </div>
                       ) : (
-                        <p className="mt-3 font-display text-2xl font-bold text-white">
-                          {isRevealing ? 'ANSWER LOCKED' : roundResult.answer?.name}
-                        </p>
+                        <>
+                          <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-tactical-accent">
+                            Rank Sweep // Answer locked
+                          </p>
+                          <p className="mt-2 font-display text-2xl font-bold text-white">
+                            {roundResult.answer?.name}
+                          </p>
+                        </>
                       )}
 
                       <div
                         aria-label={
                           isRevealing
-                            ? 'Rank distribution funnel. Activate to skip to your result.'
-                            : 'Rank distribution funnel'
+                            ? 'Rank Sweep. Activate to skip to your result.'
+                            : 'Rank Sweep'
                         }
                         aria-live={isRevealing ? 'off' : 'polite'}
-                        className={`rank-dive-track mx-auto mt-6 ${
+                        className={`rank-sweep-track mx-auto mt-6 ${
                           isRevealing ? 'cursor-pointer' : ''
                         }`}
                         onClick={() => {
@@ -1083,7 +1107,7 @@ function App() {
                               ? {
                                   ...state,
                                   phase: 'landed',
-                                  markerStarted: true,
+                                  sweepStarted: true,
                                   activeTierIndex: targetTierIndex,
                                 }
                               : state,
@@ -1100,7 +1124,7 @@ function App() {
                                 ? {
                                     ...state,
                                     phase: 'landed',
-                                    markerStarted: true,
+                                    sweepStarted: true,
                                     activeTierIndex: targetTierIndex,
                                   }
                                 : state,
@@ -1109,51 +1133,80 @@ function App() {
                         }}
                         role={isRevealing ? 'button' : 'group'}
                         tabIndex={isRevealing ? 0 : undefined}
+                        style={{
+                          '--sweep-duration': `${sweepDuration}ms`,
+                        } as CSSProperties}
                       >
+                        <span className="rank-sweep-line" />
+                        <span
+                          className={`rank-sweep-progress ${
+                            roundResult.answer
+                              ? rankColorClasses[roundResult.answer.tier]
+                              : ''
+                          }`}
+                          style={{
+                            width:
+                              matchingReveal && revealState?.sweepStarted
+                                ? `${(targetTierIndex / (rankTiers.length - 1)) * 83.334}%`
+                                : '0%',
+                          }}
+                        />
+                        {isRevealing && (
+                          <span
+                            aria-hidden="true"
+                            className={`rank-sweep-indicator ${
+                              roundResult.answer
+                                ? rankColorClasses[roundResult.answer.tier]
+                                : ''
+                            }`}
+                            style={{
+                              left: `${8.333 + ((revealState?.activeTierIndex ?? 0) / (rankTiers.length - 1)) * 83.334}%`,
+                              opacity: revealState?.sweepStarted ? 1 : 0,
+                            }}
+                          />
+                        )}
                         {rankTiers.map((tier, index) => {
-                          const isActive =
+                          const isReached =
                             isRevealing &&
-                            revealState?.activeTierIndex === index
+                            Boolean(revealState?.sweepStarted) &&
+                            index <= (revealState?.activeTierIndex ?? 0)
                           const isLanded =
                             !isRevealing &&
                             !roundResult.timedOut &&
                             roundResult.answer?.tier === tier
+                          const isPassed =
+                            !isRevealing &&
+                            !roundResult.timedOut &&
+                            index < targetTierIndex
 
                           return (
                             <div
-                              className={`rank-dive-tier ${
-                                isActive || isLanded
-                                  ? rankGlowClasses[tier]
-                                  : `${rankBadgeClasses[tier].split(' ')[0]} bg-black/25 text-tactical-500`
-                              } ${isLanded ? 'rank-dive-landed' : ''}`}
+                              className={`rank-sweep-rank ${
+                                isLanded
+                                  ? 'opacity-100'
+                                  : isReached
+                                    ? index === revealState?.activeTierIndex
+                                      ? 'scale-105 opacity-100'
+                                      : 'opacity-60'
+                                    : isPassed
+                                      ? 'opacity-60'
+                                      : 'grayscale opacity-30'
+                              }`}
                               key={tier}
-                              style={{ width: rankBarWidths[tier] }}
                             >
-                              <span className="font-display text-xs font-bold uppercase tracking-[0.14em] sm:text-sm">
+                              <span
+                                className={`rank-sweep-logo ${rankColorClasses[tier]} ${
+                                  isLanded ? 'rank-sweep-landed' : ''
+                                }`}
+                              >
+                                <RankLogo tier={tier} />
+                              </span>
+                              <span className="mt-2 font-mono text-[7px] font-semibold uppercase tracking-[0.08em] text-tactical-300 sm:text-[9px]">
                                 {tier}
                               </span>
                             </div>
                           )
                         })}
-                        {roundResult.answer && (
-                          <div
-                            className={`rank-dive-marker ${rankBadgeClasses[roundResult.answer.tier]}`}
-                            style={{
-                              '--dive-duration': `${
-                                600 +
-                                (1600 * targetTierIndex) / (rankTiers.length - 1)
-                              }ms`,
-                              top: `calc(20px + ${
-                                (isRevealing && !revealState?.markerStarted
-                                  ? 0
-                                  : targetTierIndex) * 48
-                              }px)`,
-                              } as CSSProperties}
-                            title={roundResult.answer.name}
-                          >
-                            <span className="truncate">{roundResult.answer.name}</span>
-                          </div>
-                        )}
                       </div>
 
                       {roundResult.timedOut ? (
@@ -1175,9 +1228,9 @@ function App() {
                         </div>
                       ) : isRevealing ? (
                         <p className="mt-4 text-center font-mono text-[10px] uppercase tracking-[0.18em] text-tactical-500">
-                          {rankTiers[revealState?.activeTierIndex ?? 0]} // descending
+                          Sweeping // {rankTiers[revealState?.activeTierIndex ?? 0]}
                           <span className="sr-only">
-                            {' '}Activate the funnel to reveal your result now.
+                            {' '}Activate the track to reveal your result now.
                           </span>
                         </p>
                       ) : (
@@ -1295,7 +1348,7 @@ function App() {
                   [
                     ['Champion', '+1,000'],
                     ['Diamond', '+750'],
-                    ['Emerald', '+500'],
+                    ['Platinum', '+500'],
                     ['Gold', '+350'],
                     ['Silver', '+200'],
                     ['Bronze', '+100'],

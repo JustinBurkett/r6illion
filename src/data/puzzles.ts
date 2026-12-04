@@ -2,7 +2,7 @@ export type RankTier =
   | 'Bronze'
   | 'Silver'
   | 'Gold'
-  | 'Emerald'
+  | 'Platinum'
   | 'Diamond'
   | 'Champion'
 
@@ -43,24 +43,32 @@ export const puzzles: PuzzleBoard[] = [
         { name: 'Pulse', tier: 'Silver' },
         { name: 'Castle', tier: 'Silver' },
         { name: 'Kapkan', tier: 'Gold' },
-        { name: 'Tachanka', tier: 'Emerald' },
+        { name: 'Tachanka', tier: 'Platinum' },
       ]),
       round(
-        'Name a semi-automatic pistol.',
+        'Name a semi-automatic pistol. (rarity is based on number of operators that have it)',
         [
-          { name: 'Buck', tier: 'Bronze' },
-          { name: 'Zero', tier: 'Bronze' },
-          { name: 'Fuze', tier: 'Silver' },
-          { name: 'Ying', tier: 'Silver' },
-          { name: 'Finka', tier: 'Gold' },
-          { name: 'Lion', tier: 'Gold' },
-          { name: 'Capitão', tier: 'Emerald', aliases: ['Capitao'] },
-          { name: 'Amaru', tier: 'Emerald' },
-          { name: 'Grim', tier: 'Diamond' },
-          { name: 'Brava', tier: 'Diamond' },
-          { name: 'Nøkk', tier: 'Champion', aliases: ['Nokk'] },
-          { name: 'Sens', tier: 'Champion' },
-        ],
+          { name: '5.7 USG', aliases: ['5.7', '57', '57 usg', 'five seven', 'fiveseven'], tier: 'Bronze' },
+        { name: 'P226 MK 25', aliases: ['p226', 'p226 mk25', 'mk 25', 'mk25'], tier: 'Bronze' },
+        { name: 'P9', aliases: ['p 9'], tier: 'Bronze' },
+        { name: 'PMM', aliases: ['makarov'], tier: 'Bronze' },
+        { name: 'GSh-18', aliases: ['gsh18', 'gsh 18', 'gsh'], tier: 'Bronze' },
+        { name: 'P12', aliases: ['p 12'], tier: 'Silver' },
+        { name: 'P229', aliases: ['p 229'], tier: 'Silver' },
+        { name: 'M45 MEUSOC', aliases: ['m45', 'meusoc', 'm 45'], tier: 'Gold' },
+        { name: 'MK1 9mm', aliases: ['mk1', 'mk 1', 'mk1 9', 'hi power', 'hipower'], tier: 'Gold' },
+        { name: 'USP40', aliases: ['usp 40', 'usp', 'usp .40'], tier: 'Gold' },
+        { name: 'D-50', aliases: ['d50', 'd 50', 'deagle', 'desert eagle'], tier: 'Platinum' },
+        { name: 'PRB92', aliases: ['prb 92', 'prb'], tier: 'Platinum' },
+        { name: 'Q-929', aliases: ['q929', 'q 929'], tier: 'Platinum' },
+        { name: 'RG15', aliases: ['rg 15', 'rg-15'], tier: 'Platinum' },
+        { name: '1911 TACOPS', aliases: ['1911', 'tacops', 'm1911'], tier: 'Platinum' },
+        { name: 'SDP 9mm', aliases: ['sdp', 'sdp 9'], tier: 'Platinum' },
+        { name: 'P-10C', aliases: ['p10c', 'p10 c', 'p-10 c'], tier: 'Platinum' },
+        { name: '.44 Mag Semi-Auto', aliases: ['44 mag', '44 mag semi auto', '44 semi auto', '44 magnum', 'automag'], tier: 'Diamond' },
+        { name: 'Luison', aliases: ['cav pistol', 'caveira pistol'], tier: 'Champion' },
+        { name: 'Tacit .45', aliases: ['tacit 45', 'tacit', 'tacit45'], tier: 'Champion' },
+      ],
       ),
       round(
         'Name a Rainbow Six Siege map that has NEVER been in the Ranked playlist.',
@@ -69,7 +77,7 @@ export const puzzles: PuzzleBoard[] = [
           { name: 'Presidential Plane', tier: 'Bronze', aliases: ['Plane'] },
           { name: 'Tower', tier: 'Silver' },
           { name: 'Bartlett University', tier: 'Gold', aliases: ['Bartlett U'] },
-          { name: 'Stadium Alpha', tier: 'Emerald' },
+          { name: 'Stadium Alpha', tier: 'Platinum' },
           { name: 'Stadium Bravo', tier: 'Diamond' },
           { name: 'Close Quarter', tier: 'Champion' },
         ],
@@ -80,7 +88,7 @@ export const puzzles: PuzzleBoard[] = [
           { name: 'Tachanka', tier: 'Bronze' },
           { name: 'Capitão', tier: 'Silver', aliases: ['Capitao'] },
           { name: 'Goyo', tier: 'Gold' },
-          { name: 'Noor', tier: 'Emerald' },
+          { name: 'Noor', tier: 'Platinum' },
           { name: 'Maverick', tier: 'Champion' },
         ],
       ),
@@ -92,7 +100,7 @@ export const puzzles: PuzzleBoard[] = [
           { name: 'Shaiiko', tier: 'Silver',  },
           { name: 'Benjamaster', tier: 'Gold', },
           { name: 'Jume', tier: 'Gold',  },
-          { name: 'Doki', tier: 'Emerald',  },
+          { name: 'Doki', tier: 'Platinum',  },
           { name: 'Alem4o', tier: 'Diamond', aliases: ['Alemao'],  },
           { name: 'BriD', tier: 'Diamond',  },
           { name: 'Yuzus', tier: 'Champion', },

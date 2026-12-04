@@ -21,7 +21,7 @@ export default {
           bronze: '#a66a42',
           silver: '#c4ccd4',
           gold: '#f0c84b',
-          emerald: '#56cf8a',
+          platinum: '#54d4e8',
           diamond: '#b18bff',
           champion: '#f04b56',
         },
